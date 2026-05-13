@@ -1,0 +1,55 @@
+# Sveltia CMS — HugoBlox Lab
+site_url: https://hugoblox-lab.pabloib.com
+app_title: HugoBlox Lab CMS
+logo:
+  src: /media/icon_hu_8b8256cf55eeeae1.png
+
+backend:
+  name: github
+  repo: pabloalgo/hugoblox-lab
+  branch: site
+  base_url: https://sveltia-cms-auth.pabloillescasburriel.workers.dev
+
+media_folder: static/media
+public_folder: /media
+
+collections:
+  - name: pages
+    label: Páginas
+    files:
+      - label: Inicio
+        name: home
+        file: content/_index.md
+        fields:
+          - label: Título
+            name: title
+            widget: string
+          - label: Tipo
+            name: type
+            widget: hidden
+            default: landing
+          - label: Secciones
+            name: sections
+            widget: list
+            field:
+              label: Bloque
+              name: block
+              widget: string
+
+  - name: blog
+    label: Blog
+    folder: content/blog
+    create: true
+    fields:
+      - label: Título
+        name: title
+        widget: string
+      - label: Fecha
+        name: date
+        widget: datetime
+      - label: Resumen
+        name: summary
+        widget: text
+      - label: Contenido
+        name: body
+        widget: markdown

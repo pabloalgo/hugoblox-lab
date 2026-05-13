@@ -1,0 +1,5 @@
+name = "hugoblox-lab"
+compatibility_date = "2026-05-13"
+[assets]
+directory = "./public/"
+not_found_handling = "404-page"
